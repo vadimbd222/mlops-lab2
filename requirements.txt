@@ -1,0 +1,11 @@
+scikit-learn
+onnx
+onnxruntime
+skl2onnx
+fastapi
+uvicorn
+requests
+scipy
+mlflow
+pandas
+numpy
