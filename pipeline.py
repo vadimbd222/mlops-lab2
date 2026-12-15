@@ -26,7 +26,7 @@ def run_pipeline(new_data, scenario):
     if not is_drift:
         print("Дрейф данных не обнаружен. Переобучение не требуется.")
         return
-    print(f"⚠️ ОБНАРУЖЕН ДРЕЙФ (изменилось признаков: {count})! Запускаем переобучение...")
+    print(f"ОБНАРУЖЕН ДРЕЙФ (изменилось признаков: {count})! Запускаем переобучение...")
     with mlflow.start_run(run_name="Auto_Retrain_On_Drift"):
         model = RandomForestClassifier(n_estimators=120, max_depth=7, random_state=42)
         model.fit(new_data, y_train[:len(new_data)])
@@ -39,7 +39,7 @@ def run_pipeline(new_data, scenario):
             registered_model_name="drift_protected_model",
             serialization_format="cloudpickle"
         )
-        print(f"✅ Новая модель обучена (Accuracy={acc:.4f}) и зарегистрирована в MLflow!")
+        print(f" Новая модель обучена (Accuracy={acc:.4f}) и зарегистрирована в MLflow!")
 
 run_pipeline(X_test, "Нормальные данные")
 
